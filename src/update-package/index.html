@@ -28,14 +28,14 @@
         </aside>
         <section class="content">
             <h2>Update Package</h2>
-            <form action="/create-package/">
+            <form action="/update-package/" id="search">
                 <h3>Search Package</h3>
                 <p class="description">Use the id to find the package to update</p>
                 <label for="id">Package Id:</label>
                 <input type="text" placeholder="package id" name="id" id="id" required>
                 <button type="submit" class="color-button">Search</button>
             </form>
-            <form action="/create-package/">
+            <form action="/update-package/" id="package-form">
                 <h3>Update Information</h3>
                 <p class="description">Update the package information</p>
                 <label for="name">Name</label>
@@ -46,8 +46,10 @@
                 </select>
                 <div class="delivery-info" id="delivery-info">
                     <h3>Delivery Info</h3>
-                    <p>Distance: <span id="distance"></span></p>
-                    <p>Delivery Price: <span id="delivery-price"></span></p>
+                    <p><strong>Warehouse address: </strong><span id="warehouse-address"></span></p>
+                    <p><strong>Client address: </strong><span id="client-address"></span></p>
+                    <p><strong>Distance: </strong><span id="distance"></span></p>
+                    <p><strong>Delivery Price: </strong><span id="delivery-price"></span></p>
                 </div>
                 <button type="submit" class="color-button">Update</button>
             </form>
