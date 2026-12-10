@@ -6,12 +6,16 @@ export function qs(selector, parent = document) {
 // export const qs = (selector, parent = document) => parent.querySelector(selector);
 
 // retrieve data from localstorage
+export const getLocalStorage = (key) => {
+  return JSON.parse(localStorage.getItem(key));
+}
+
 // save data to local storage
-export function setLocalStorage(key, data) {
+export const setLocalStorage = (key, data) => {
   localStorage.setItem(key, JSON.stringify(data));
 }
 // set a listener for both touchend and click
-export function setClick(selector, callback) {
+export const setClick = (selector, callback) => {
   qs(selector).addEventListener("touchend", (event) => {
     event.preventDefault();
     callback();
@@ -20,7 +24,7 @@ export function setClick(selector, callback) {
 }
 
 // getParam function
-export function getParam(param) {
+export const getParam = (param) => {
   const queryString = window.location.search;
   const urlParams = new URLSearchParams(queryString);
   const product = urlParams.get(param);

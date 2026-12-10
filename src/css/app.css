@@ -10,6 +10,11 @@
     --linkColor: crimson;
 }
 
+*{
+    font-family: "Work Sans", sans-serif;
+    font-optical-sizing: auto
+}
+
 header{
     width: 100%;
     display: flex;
@@ -99,18 +104,27 @@ footer{
     flex-direction: column;
     align-items: center;
     padding: 20px 10px;
+
+    &.hide {
+        display: none;
+    }
 }
 
-.link-button{
+.link-button, .color-button{
     width: 120px;
     min-width: max-content;
     font-size: 16px;
     padding: 10px;
     background-color: var(--darkBackground);
+    border: 1px solid var(--darkBackground);
     border-radius: 10px;
     color: white;
-    text-decoration: none;
     font-weight: bolder;
+    cursor: pointer;
+}
+
+.link-button {
+    text-decoration: none;
 }
 
 .option-list{
@@ -186,4 +200,41 @@ footer{
 		    padding-inline-start: 0;
 		}
 	}
+}
+
+/** dialogs **/
+dialog{
+  margin: auto;
+}
+
+dialog[open]{
+  position: fixed;
+  inset:0;
+  margin: auto;
+  border: 1px solid #ddd;
+  width: 700px;
+  max-width: 80vw;
+  background-color: white;
+}
+
+dialog[open] > form {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  & > input, & > select, & > select > option{
+    width: 100%;
+    font-size: 16px;
+    padding: 5px;
+  }
+}
+
+dialog[open] > .title{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }
