@@ -2,33 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="author" content="Bairon Cayetano">
+    <meta name="description" content="Manage packages and calculate delivery prices based on distance">
+
     <link rel="stylesheet" href="/css/app.css">
-    <script type="module" src="/js/app.js"></script>
-    <title>packages</title>
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <script type="module" src="/js/clients.js"></script>
+    <title>Packages</title>
   </head>
   <body>
-    <header>
-        <div class="icon-button" data-menu-action="open-menu" title="open menu">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/></svg>
-        </div>
-        <div class="icon-button hide" data-menu-action="close-menu" title="close menu">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg>
-        </div>
-        <h1>Honpack Manager</h1>
+    <header id="header">
+        <!-- load dinamically -->
     </header>
 
     <main>
-        <aside class="hide">
-            Open
+        <aside class="hide" id="aside">
+            <!--- load dinamically -->
         </aside>
         <section class="content">
-            <h2>Welcome</h2>
-            <p>It's good to see you again</p>
-            <div class="content-footer"></div>
+            <h2>Packages</h2>
+            <div class="call-to-action-container">
+                <h3>Let's create a new package</h3>
+                <a href="/create-package/" class="link-button" title="create package">Create Package</a>
+            </div>
+            <div class="division">
+                <h3>Quick actions</h3>
+            </div>
+            <ul class="option-list">
+                <li class="option-link"><a href="/clients/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M0,18V16.43q0-1.08 1.1-1.75T4,14q0.33,0 0.63,0.01T5.2,14.08q-0.35,0.53-0.53,1.1T4.5,16.38V18H0Zm6,0V16.38q0-0.8 0.44-1.46t1.24-1.16T9.59,13T12,12.75q1.33,0 2.44,0.25t1.91,0.75t1.22,1.16T18,16.38V18H6Zm13.5,0V16.38q0-0.65-0.16-1.22t-0.49-1.08q0.27-0.05 0.56-0.06T20,14q1.8,0 2.9,0.66T24,16.43V18H19.5ZM8.13,16H15.9q-0.25-0.5-1.39-0.88T12,14.75T9.49,15.13T8.13,16ZM4,13q-0.82,0-1.41-0.59T2,11q0-0.85 0.59-1.43T4,9Q4.85,9 5.43,9.57T6,11q0,0.82-0.57,1.41T4,13Zm16,0q-0.82,0-1.41-0.59T18,11q0-0.85 0.59-1.43T20,9q0.85,0 1.43,0.57T22,11q0,0.82-0.57,1.41T20,13Zm-8-1q-1.25,0-2.13-0.88T9,9Q9,7.72 9.88,6.86T12,6q1.28,0 2.14,0.86Q15,7.72 15,9q0,1.25-0.86,2.13T12,12Zm0-2q0.43,0 0.71-0.29T13,9q0-0.43-0.29-0.71T12,8T11.29,8.29T11,9q0,0.42 0.29,0.71T12,10Zm0.03,6ZM12,9Z"/></svg>
+                    All clients
+                </a></li>
+                <li class="option-link"><a href="/packages/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M10,9.75l2-1l2,1V5H10V9.75ZM7,17V15h5v2H7ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3H19q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H5ZM5,5V19V5ZM5,19H19V5H16v8l-4-2L8,13V5H5V19Z"/></svg>
+                    All packages
+                </a></li>
+                <li class="option-link"><a href="/update-package/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5.4,6H18.6L17.75,5H6.25L5.4,6ZM10,12.75l2-1l2,1V8H10v4.75ZM5,21q-0.83,0-1.41-0.59T3,19V6.52Q3,6.18 3.11,5.85t0.34-0.6L4.7,3.72Q4.98,3.38 5.39,3.19T6.25,3h11.5q0.45,0 0.86,0.19T19.3,3.72l1.25,1.53q0.23,0.27 0.34,0.6Q21,6.18 21,6.52V10q-0.52,0-1.04,0.07T19,10.38V8H16v5.13l-1.92,1.92L12,14L8,16V8H5V19h7v2H5ZM16,8h3q-0.25,0-0.46,0T18.13,8H16ZM5,8H8h4h2.08H12H5Zm9,13V17.93l5.53-5.5q0.22-0.22 0.5-0.32T20.58,12q0.3,0 0.57,0.11q0.27,0.11 0.5,0.34l0.93,0.93q0.2,0.22 0.31,0.5T23,14.43t-0.1,0.56q-0.1,0.29-0.32,0.51L17.08,21H14Zm7.5-6.58L20.58,13.5l0.92,0.92Zm-6,5.08h0.95l3.03-3.05l-0.45-0.47l-0.48-0.45L15.5,18.55V19.5Zm3.53-3.53l-0.48-0.45l0.93,0.92l-0.45-0.47Z"/></svg>
+                    Update package
+                </a></li>
+                <li class="option-link"><a href="/delete-package/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z"/></svg>
+                    Delete package
+                </a></li>
+                <li class="option-link"><a href="/calculator/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M4.88,19.13Q4,18.25 4,17H1.5l0.45-2H4.78q0.42-0.47 1-0.74T7,14t1.22,0.26q0.58,0.26 1,0.74H13.4l2.1-9H4.55l0.1-0.43Q4.8,4.88 5.34,4.44T6.6,4H18L17.08,8H20l3,4l-1,5H20q0,1.25-0.88,2.13T17,20t-2.13-0.88T14,17H10q0,1.25-0.88,2.13T7,20T4.88,19.13ZM15.93,13h4.82l0.1-0.53L19,10H16.63l-0.7,3ZM15.45,6.18L15.5,6l-2.1,9l0.05-0.18l0.85-3.65l1.15-5ZM0.5,13.33l0.5-2H6.5l-0.5,2H0.5Zm2-3.65l0.5-2H9.5L9,9.67H2.5ZM7,18q0.43,0 0.71-0.29Q8,17.43 8,17T7.71,16.29T7,16q-0.42,0-0.71,0.29T6,17t0.29,0.71T7,18Zm10,0q0.43,0 0.71-0.29Q18,17.43 18,17t-0.29-0.71T17,16t-0.71,0.29T16,17t0.29,0.71T17,18Z"/></svg>
+                    Delivery Prices
+                </a></li>
+            </ul>
+            <div class="content-footer" id="content-footer">
+                <!-- load dinamically -->
+            </div>
         </section>
     </main>
-    <footer></footer>
+    <footer id="footer">
+        <!--  load dinamically -->
+    </footer>
   </body>
 </html>
