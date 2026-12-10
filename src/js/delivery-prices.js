@@ -64,7 +64,7 @@ const showSettings = () => {
   const metricSystem = qs("#metric-system-span");
   const pricePerUnit = qs("#price-per-unit-span");
   if (!metricSystem || !pricePerUnit) return;
-  metricSystem.textContent = settings.system;
+  metricSystem.textContent = settings.system === "metric" ? "Km" : "Mile";
   pricePerUnit.textContent = settings.pricePerUnit;
   settingsEl.classList.remove("hide");
 }

@@ -131,14 +131,19 @@ footer{
     list-style-type: none;
     padding-inline-start: 5px;
 
-    & > .option-link{
-        font-size: 18px;
+    & > p{
+        font-size: 20px;
     }
 
-    & > .option-link > a{
+    & > .option-link{
+        font-size: 18px;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    & > .option-link > a, & > .option-link{
         width: 100%;
         font-size: 20px;
-        padding: 10px;
         text-decoration: none;
         display: flex;
         flex-direction: row;
@@ -212,6 +217,7 @@ dialog[open]{
   inset:0;
   margin: auto;
   border: 1px solid #ddd;
+  border-radius: 20px;
   width: 700px;
   max-width: 80vw;
   background-color: white;
@@ -225,10 +231,14 @@ dialog[open] > form {
   flex-direction: column;
   gap: 10px;
 
-  & > input, & > select, & > select > option{
+  & > input, & > select, & > select > option, & > textarea{
     width: 100%;
     font-size: 16px;
     padding: 5px;
+  }
+
+  & > textarea {
+      height: 150px;
   }
 }
 
@@ -237,4 +247,31 @@ dialog[open] > .title{
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    margin: 0 10px;
+    font-size: 24px;
+}
+
+.description{
+    color: var(--lightColor);
+}
+
+#dialog-options > .options {
+    padding: 5px;
+    & > p {
+        width: 100%;
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+        border: 1px solid var(--borderColor);
+        border-radius: 10px;
+        font-size: 20px;
+    }
+    & > p:hover{
+        background-color: whitesmoke;
+    }
+
+    & > p[data-action="delete"]{
+        color: var(--linkColor);
+        border-color: var(--linkColor);
+    }
 }
