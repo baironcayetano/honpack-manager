@@ -275,3 +275,19 @@ dialog[open] > .title{
         border-color: var(--linkColor);
     }
 }
+
+button[data-action="delete"]{
+    color: var(--linkColor);
+    background-color: white;
+    border: 1px solid var(--linkColor);
+    width: 120px;
+    min-width: max-content;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    margin-bottom: 20px;
+    &:hover{
+        background-color: whitesmoke;
+    }
+}
