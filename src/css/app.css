@@ -291,3 +291,55 @@ button[data-action="delete"]{
         background-color: whitesmoke;
     }
 }
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+form > input, form > select, form > option, form >label {
+    width: 100%;
+    max-width: 40vw;
+    font-size: 20px;
+    padding: 5px;
+}
+
+.package-view{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor:pointer;
+    &:hover{
+        background-color: whitesmoke;
+    }
+}
+
+.status{
+    width: 120px;
+    min-width: content;
+    padding: 5px;
+    border-radius: 10px;
+    &[data-status="Created"]{
+        background-color: lightcyan;
+        color: darkcyan;
+        border: 1px solid lightcyan;
+
+    }
+    &[data-status="Failed"]{
+        background-color: var(--linkColor);
+        color: var(--linkColor);
+        border: 1px solid var(--linkColor);
+    }
+
+    &[data-status="Delivered"]{
+        background-color: lightgreen;
+        color: green;
+        border: 1px solid lightgreen;
+    }
+
+}

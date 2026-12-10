@@ -14,19 +14,35 @@ export default class API {
     return { lat: data[0].lat, lon: data[0].lon };
   }
 
+  static convertToMiles({ distance, duration }) {
+    const {kilometers, minutes} = API.convertToKilometers({distance, duration})
+    return {
+        miles: (parseFloat(kilometers) * 0.621371 ).toFixed(2),
+        minutes
+      }
+  }
+
+  static convertToKilometers({ distance, duration }) {
+    return {
+      kilometers: (parseFloat(distance) / 1000).toFixed(2),
+      minutes: parseInt(parseInt(duration) / 60)
+    };
+  }
+
   static async getDistance(origin, to) {
     const a = await API.getCoordinate(origin);
     const b = await API.getCoordinate(to);
 
-    console.log("a", a, "\nb",b)
-
     const url = `${API.OSRM_API}/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`;
     const res = await fetch(url);
     if (!res.ok) throw new Error("Failed to connect to OSRM");
+
     const data = await res.json();
-    console.log(data);
     if (data.code !== "Ok") throw new Error("OSRM could not calculate the route");
     const route = data.routes[0];
-    return route;
+    return {
+      distance: route.distance,
+      duration: route.duration
+    }
   }
 }
