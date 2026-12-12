@@ -18,8 +18,8 @@ const form = qs("form", modal);
 
 const processSubmission = (e) => {
   e.preventDefault();
-  const type = modal.dataset.action;
-  if (!type) return;
+  const action = modal.dataset.action;
+  if (!action) return;
 
   const formData = new FormData(form);
   const client = {
@@ -31,7 +31,17 @@ const processSubmission = (e) => {
   if (!client || !client.name || !client.phone || !client.address) return;
   if (!Array.isArray(clients)) clients = [];
 
-  clients.push(client)
+  if (action === "update") {
+    //with this statement we avoid invalid actions
+    //when the client list is empty
+    if (clients.length < 1) return;
+    const id = parseInt(modal.dataset.id);
+    //stop invalid updates when the clientId has been alterated
+    if (isNaN(id) || id > clients.length) return;
+    //update
+    clients[id] = client;
+  } else{ clients.push(client) };
+
   setLocalStorage("clients", clients);
 
   modal.close();
@@ -63,7 +73,7 @@ opModalCloseBtn.addEventListener("click", () => optionsModal.close());
 const options = qs(".options", optionsModal);
 options.addEventListener("click", (e) => processAction(e.target.dataset.action));
 
-//close and submissio events for edit/create modal
+//close and submission events for edit/create modal
 const closeBtn = qs(".icon-button", modal);
 closeBtn.addEventListener("click", () => modal.close());
 form.addEventListener("submit", processSubmission);
@@ -105,17 +115,22 @@ const openModal = (modalType, clientId) => {
 
   if (clientId && modalType === "update") {
     const id = parseInt(clientId);
-    if (id > clients.length) return;
+    if (isNaN(id) || id > clients.length) return;
 
     const client = clients[id];
 
     if (!nameField || !phoneNumberFiled || !addressField) return;
 
+    modal.dataset.id = id;
     nameField.value = client.name;
     phoneNumberFiled.value = client.phone;
     addressField.value = client.address;
   }
   else {
+
+    //clean used dataset id
+    if(modal.hasAttribute("id")) modal.removeAttribute("id");
+
     //clean form fields
     nameField.value = "";
     phoneNumberFiled.value = "";
