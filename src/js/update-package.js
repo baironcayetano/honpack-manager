@@ -6,6 +6,7 @@ const warehouseEl = qs("#warehouse-address");
 const clientAddressEl = qs("#client-address");
 const distanceEl = qs("#distance");
 const deliveryPriceEl = qs("#delivery-price");
+const statusEl = qs("#status");
 const form = qs("#package-form");
 
 const origin = "San Pedro Sula, Honduras";
@@ -35,12 +36,19 @@ const loadPackage = () => {
 
   const name = qs("#name", form);
   name.value = pack.name;
-  const clients = document.querySelectorAll("option");
+  const clients = clientsEl.querySelectorAll("option");
   clients.forEach(client => {
     if (parseInt(client.value) === parseInt(pack.clientId)) {
       client.setAttribute("selected", "");
      }
   })
+
+  const statusOpts = statusEl.querySelectorAll("option");
+  statusOpts.forEach(optionEl => {
+    if (optionEl.value !== pack.status) return;
+    optionEl.setAttribute("selected", "");
+  })
+
   loadDeliveryDetails();
 }
 
@@ -94,13 +102,14 @@ const processForm = (e) => {
 
   const distance = parseFloat(distanceEl.dataset.distance);
   const deliveryPrice = parseFloat(deliveryPriceEl.dataset.price);
+  const status = formData.get("status");
 
   const pack = {
     clientId,
     name,
     distance,
     deliveryPrice,
-    status: "Created"
+    status
   }
 
   packages[packageId] = pack;

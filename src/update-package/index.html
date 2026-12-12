@@ -44,6 +44,13 @@
                 <select name="client" id="client" required>
                     <option value="" selected disabled> --- Select --</option>
                 </select>
+                <label for="status">Status</label>
+                <select name="status" id="status" required>
+                    <option value="CREATED">Created</option>
+                    <option value="ON THE WAY">On the way</option>
+                    <option value="FAILED">Failed</option>
+                    <option value="DELIVERED">Delivered</option>
+                </select>
                 <div class="delivery-info" id="delivery-info">
                     <h3>Delivery Info</h3>
                     <p><strong>Warehouse address: </strong><span id="warehouse-address"></span></p>
