@@ -109,7 +109,7 @@ const processForm = (e) => {
     name,
     distance,
     deliveryPrice,
-    status: "CREADTED"
+    status
   }
 
   packages[packageId] = pack;

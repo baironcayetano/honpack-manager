@@ -1,0 +1,328 @@
+:root{
+    --borderColor: #ddd;
+    --darkBackground: #121212;
+    --color: black;
+    --darkColor: #121212;
+    --lightColor: gray;
+    --linkColor: crimson;
+}
+
+*{
+    font-family: "Work Sans", sans-serif;
+    font-optical-sizing: auto
+}
+
+header{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+    border-bottom: 1px solid var(--borderColor);
+}
+
+header > h1 {
+    font-size: 20px;
+}
+
+main{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 90vh;
+    width: 100%;
+
+    & > aside {
+        border-right: 1px solid var(--borderColor);
+        height: 100%;
+        width: 100%;
+        padding: 20px;
+        grid-column: span 1;
+    }
+
+    & > .content {
+        padding: 10px 20px;
+        min-height: 100%;
+        width: 100%;
+        grid-column: span 4;
+        overflow-y: auto;
+    }
+
+    & > aside.hide ~ .content{
+        grid-column: span 5;
+    }
+}
+
+footer, .content-footer{
+    border-top: 1px solid var(--borderColor);
+    align-items: center;
+    justify-content: center;
+
+    & > p {
+        color: var(--darkColor);
+    }
+}
+
+.content-footer{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    & > p{
+        grid-column: span 2;
+    }
+}
+
+footer{
+    display: none;
+}
+
+/** custom **/
+
+.hide{
+    display: none;
+}
+
+.icon-button{
+    padding: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    &:hover{
+        background-color: whitesmoke;
+    }
+}
+
+.call-to-action-container{
+    border: 1px solid var(--borderColor);
+    border-radius: 10px;
+    background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+
+    &.hide {
+        display: none;
+    }
+}
+
+.link-button, .color-button{
+    width: 120px;
+    min-width: max-content;
+    font-size: 16px;
+    padding: 10px;
+    background-color: var(--darkBackground);
+    border: 1px solid var(--darkBackground);
+    border-radius: 10px;
+    color: white;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.link-button {
+    text-decoration: none;
+}
+
+.option-list{
+    list-style-type: none;
+    padding-inline-start: 5px;
+
+    & > p{
+        font-size: 20px;
+    }
+
+    & > .option-link{
+        font-size: 18px;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    & > .option-link > a, & > .option-link{
+        width: 100%;
+        font-size: 20px;
+        text-decoration: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: start;
+        gap: 10px;
+        color: var(--darkColor);
+
+        &:hover{
+            background-color: whitesmoke;
+        }
+    }
+}
+
+.link-list{
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+
+    & > li > a {
+        color: var(--linkColor);
+        text-decoration: none;
+        padding: 10px;
+        font-size: 16px;
+
+        &:hover{
+            background-color: whitesmoke;
+        }
+    }
+}
+
+/** dialogs **/
+dialog{
+  margin: auto;
+}
+
+dialog[open]{
+  position: fixed;
+  inset:0;
+  margin: auto;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  width: 700px;
+  max-width: 80vw;
+  background-color: white;
+}
+
+dialog[open] > form {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  & > input, & > select, & > select > option, & > textarea{
+    width: 100%;
+    font-size: 16px;
+    padding: 5px;
+  }
+
+  & > textarea {
+      height: 150px;
+  }
+}
+
+dialog[open] > .title{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 10px;
+    font-size: 24px;
+}
+
+.description{
+    color: var(--lightColor);
+}
+
+#dialog-options > .options {
+    padding: 5px;
+    & > p {
+        width: 100%;
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+        border: 1px solid var(--borderColor);
+        border-radius: 10px;
+        font-size: 20px;
+    }
+    & > p:hover{
+        background-color: whitesmoke;
+    }
+
+    & > p[data-action="delete"]{
+        color: var(--linkColor);
+        border-color: var(--linkColor);
+    }
+}
+
+button[data-action="delete"]{
+    color: var(--linkColor);
+    background-color: white;
+    border: 1px solid var(--linkColor);
+    width: 120px;
+    min-width: max-content;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    margin-bottom: 20px;
+    &:hover{
+        background-color: whitesmoke;
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+form > input, form > select, form > option, form >label {
+    width: 100%;
+    max-width: 40vw;
+    font-size: 20px;
+    padding: 5px;
+}
+
+.package-view{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor:pointer;
+    &:hover{
+        background-color: whitesmoke;
+    }
+}
+
+.package-status{
+    width: 120px;
+    & > .status{
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+}
+
+.status{
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid;
+
+    &[data-status="CREATED"]{
+        background-color: lightcyan;
+        color: darkcyan;
+        border: 1px solid lightcyan;
+
+    }
+    &[data-status="FAILED"]{
+        background-color: var(--linkColor);
+        color: white;
+        border-color:var(--linkColor);
+        font-weight: bolder;
+    }
+
+    &[data-status="ON THE WAY"]{
+        background-color: lightyellow;
+        color:goldenrod;
+        border-color: lightyellow;
+    }
+
+    &[data-status="DELIVERED"]{
+        background-color: lightgreen;
+        color: green;
+        border-color: 1px solid lightgreen;
+    }
+
+}
