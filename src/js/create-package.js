@@ -58,6 +58,7 @@ const loadDeliveryDetails = async () => {
   } catch (error) {
     console.error(error);
     distanceEl.textContent = "Error loading distance";
+    deliveryPriceEl.textContent = "Error loading price";
   }
 }
 
@@ -75,7 +76,7 @@ const processForm = (e) => {
     name,
     distance,
     deliveryPrice,
-    status: "Created"
+    status: "CREATED"
   }
 
   const packages = getLocalStorage("packages") || [];

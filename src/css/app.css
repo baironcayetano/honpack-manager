@@ -324,22 +324,30 @@ form > input, form > select, form > option, form >label {
     min-width: content;
     padding: 5px;
     border-radius: 10px;
-    &[data-status="Created"]{
+    border: 1px solid;
+
+    &[data-status="CREATED"]{
         background-color: lightcyan;
         color: darkcyan;
         border: 1px solid lightcyan;
 
     }
-    &[data-status="Failed"]{
+    &[data-status="FAILED"]{
         background-color: var(--linkColor);
         color: var(--linkColor);
-        border: 1px solid var(--linkColor);
+        border-color:var(--linkColor);
     }
 
-    &[data-status="Delivered"]{
+    &[data-status="ON THE WAY"]{
+        background-color: lightyellow;
+        color:goldenrod;
+        border-color: lightyellow;
+    }
+
+    &[data-status="DELIVERED"]{
         background-color: lightgreen;
         color: green;
-        border: 1px solid lightgreen;
+        border-color: 1px solid lightgreen;
     }
 
 }
