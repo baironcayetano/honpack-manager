@@ -19,7 +19,7 @@ const processSubmission = (e) => {
   const formData = new FormData(e.target);
   const configuration = {
       system: formData.get("metricSystem"),
-      pricePerUnit: parseInt(formData.get("pricePerUnit"))
+      pricePerUnit: parseFloat(formData.get("pricePerUnit")).toFixed(2)
   }
   setLocalStorage("delivery-settings", configuration)
 
