@@ -1,4 +1,3 @@
-import API from "./api.mjs";
 import { calculateDeliveryPrice, getLocalStorage, getParam, hasValidDeliverySettings, loadHeaderFooter, qs } from "./utils.mjs";
 
 const packageId = parseInt(getParam("id"));
