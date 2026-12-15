@@ -1,4 +1,4 @@
-import { calculateDeliveryPrice, getLocalStorage, getParam, hasValidDeliverySettings, loadHeaderFooter, qs } from "./utils.mjs";
+import { calculateDeliveryPrice, getLocalStorage, getParam, hasValidDeliverySettings, loadHeaderFooter, qs, setLocalStorage } from "./utils.mjs";
 
 const packageId = parseInt(getParam("id"));
 let packages = getLocalStorage("packages");
@@ -17,7 +17,8 @@ const isValidOperation = () => {
 /** deletes the package */
 const deletePackage = () => {
   if (!isValidOperation() || isNaN(packageId)) return;
-  packages = packages.map((_package, i) => i !== packageId);
+  packages = packages.filter((_, i) => i !== packageId);
+  setLocalStorage("packages", packages);
   alert("The package has been deleted successfully!")
   return window.location.href = "/packages/";
 }
