@@ -28,14 +28,14 @@
         </aside>
         <section class="content">
             <h2>Delete Package</h2>
-            <form action="/create-package/">
+            <form action="/delete-package/">
                 <h3>Search Package</h3>
                 <p class="description">Use the id to find the package to delete</p>
                 <label for="id">Package Id:</label>
                 <input type="text" placeholder="package id" name="id" id="id" required>
                 <button type="submit" class="color-button">Find</button>
             </form>
-            <div class="package-description">
+            <div class="package-details hide" id="package-details">
                 <h3>Description</h3>
                 <p>Package Name: <span id="name"></span></p>
                 <p>Owner: <span id="client-name"></span></p>

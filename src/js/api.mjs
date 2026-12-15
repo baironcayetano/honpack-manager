@@ -14,7 +14,7 @@ export default class API {
     return { lat: data[0].lat, lon: data[0].lon };
   }
 
-  static convertToMiles({ distance, duration }) {
+  static convertToMiles({ distance, duration  = 0}) {
     const {kilometers, minutes} = API.convertToKilometers({distance, duration})
     return {
         miles: (parseFloat(kilometers) * 0.621371 ).toFixed(2),
@@ -22,7 +22,7 @@ export default class API {
       }
   }
 
-  static convertToKilometers({ distance, duration }) {
+  static convertToKilometers({ distance, duration = 0}) {
     return {
       kilometers: (parseFloat(distance) / 1000).toFixed(2),
       minutes: parseInt(parseInt(duration) / 60)
