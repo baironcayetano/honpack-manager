@@ -1,3 +1,5 @@
+import API from "./api.mjs";
+
 // wrapper for querySelector...returns matching element
 export function qs(selector, parent = document) {
   return parent.querySelector(selector);
@@ -119,4 +121,33 @@ export const loadHeaderFooter = async () => {
 
   setupHeader();
   loadCopyRight();
+}
+
+/** validates setrings for delivery prices */
+export const hasValidDeliverySettings = () => {
+  const deliverySettings = getLocalStorage("delivery-settings");
+  //settings does not exist
+  if (!deliverySettings) return false;
+
+  //invalid settings
+  if (!deliverySettings.system || !deliverySettings.pricePerUnit) return false;
+  if (deliverySettings.system !== "metric" && deliverySettings.system !== "imperial") return false;
+
+  const pricePerUnit = parseFloat(deliverySettings.pricePerUnit);
+  if (isNaN(pricePerUnit) || pricePerUnit <= 0) return false;
+
+  return true;
+}
+
+
+export const calculateDeliveryPrice = (distance) => {
+  if (!hasValidDeliverySettings()) return;
+  const { system, pricePerUnit } = getLocalStorage("delivery-settings");
+  const convertedPrice = parseFloat(pricePerUnit);
+
+  const convertedDistance = system === "metric"
+    ? API.convertToKilometers({ distance }).kilometers
+    : API.convertToMiles({ distance }).miles;
+
+  return parseFloat(convertedPrice * convertedDistance).toFixed(2);
 }
