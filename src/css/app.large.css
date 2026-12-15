@@ -265,6 +265,7 @@ form {
     align-items: center;
     justify-content: center;
     margin-bottom: 10px;
+    gap: 10px;
 }
 
 form > input, form > select, form > option, form >label {

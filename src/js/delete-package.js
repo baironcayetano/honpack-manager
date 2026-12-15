@@ -34,9 +34,12 @@ const loadData = () => {
 
 /** updates the UI */
 const updateUI = () => {
-  //when invalid param id or the packages has been altered
-  //this also runs when the page doesnt have the packageId in the params
-  if (!isValidOperation() || isNaN(packageId)) return;
+  //when invalid param id or invalid delivery settings
+  if (!isValidOperation()) {
+    const descriptionEl = qs(".description");
+    descriptionEl.textContent = `Invalid package ID. Enter a valid ID and click "Find" to look up the package you want to delete.`;
+    return;
+  }
 
   const packageData = loadData();
   if (!packageData) return;
